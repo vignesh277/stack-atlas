@@ -1,0 +1,6 @@
+FROM python:3.13-slim
+WORKDIR /lab
+COPY requirements.txt .
+RUN python -m pip install --no-cache-dir -r requirements.txt
+COPY app.py load.py ./
+CMD ["python", "-m", "uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8080", "--no-access-log"]

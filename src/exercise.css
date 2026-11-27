@@ -1,0 +1,192 @@
+.python-lab {
+  min-width: 0;
+}
+.python-lab h3 {
+  margin: 0 0 0.5rem;
+}
+.py-example code {
+  overflow-wrap: anywhere;
+}
+.py-frame,
+.py-worked,
+.py-output {
+  color: #dce6f4;
+  background: #17202c;
+  border-radius: 10px;
+}
+.py-frame {
+  overflow: hidden;
+  margin: 1rem 0;
+  border: 1px solid #2b3848;
+  box-shadow: var(--shadow-sm, none);
+}
+.py-caption,
+.py-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.78rem;
+  color: #b6c4d8;
+  background: #202b39;
+}
+.py-caption span:first-child {
+  font-family: monospace;
+  color: #e7eef7;
+}
+.py-host {
+  width: 100%;
+  overflow: hidden;
+}
+.py-plain {
+  position: relative;
+  height: 176px;
+}
+.py-plain pre,
+.py-plain textarea {
+  box-sizing: border-box;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  margin: 0;
+  padding: 14px;
+  background: transparent;
+  resize: none;
+  overflow: auto;
+  border-radius: 0;
+  tab-size: 4;
+  white-space: pre;
+  word-wrap: normal;
+  font:
+    14px/1.6 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.py-plain pre {
+  color: #dce6f4;
+  pointer-events: none;
+  scrollbar-width: none;
+}
+.py-plain textarea {
+  color: transparent;
+  caret-color: white;
+  -webkit-text-fill-color: transparent;
+}
+.py-plain textarea::selection {
+  background: #6687b555;
+}
+.py-plain textarea:focus-visible {
+  outline: 2px solid #8eb6ff;
+  outline-offset: -3px;
+}
+.py-comment {
+  color: #9aaaae;
+}
+.py-string {
+  color: #a2dcb6;
+}
+.py-keyword {
+  color: #cbb0ff;
+}
+.py-number {
+  color: #f4c899;
+}
+.py-toolbar {
+  justify-content: flex-start;
+}
+.py-toolbar button {
+  font: inherit;
+  font-weight: 650;
+  border: 1px solid #586878;
+  background: #2c3a4a;
+  color: #eff5fb;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.py-toolbar button:first-child {
+  background: #d7efdd;
+  color: #133c27;
+  border-color: #b5d8c2;
+}
+.py-toolbar span {
+  margin-left: auto;
+}
+.py-output,
+.py-worked {
+  padding: 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font:
+    13px/1.6 ui-monospace,
+    monospace;
+}
+.py-worked-wrap {
+  margin-top: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #17202c;
+}
+.py-worked-wrap .py-worked {
+  margin: 0;
+  border-radius: 0;
+}
+.py-worked-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0.45rem 0.9rem;
+  background: #202b39;
+  color: #b6c4d8;
+  font-size: 0.75rem;
+}
+.py-copy {
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid #586878;
+  background: #2c3a4a;
+  color: #eff5fb;
+  border-radius: 5px;
+  padding: 3px 9px;
+}
+.py-copy:hover {
+  color: #ffffff;
+  border-color: #8eb6ff;
+}
+.python-lab details {
+  margin: 0.6rem 0;
+}
+.python-lab summary {
+  cursor: pointer;
+}
+@media (max-width: 560px) {
+  .py-plain {
+    height: 212px;
+  }
+  .py-plain pre,
+  .py-plain textarea {
+    font-size: 16px;
+  }
+  .py-toolbar span {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+@media (forced-colors: active) {
+  .py-plain pre {
+    display: none;
+  }
+  .py-plain textarea {
+    -webkit-text-fill-color: CanvasText;
+    color: CanvasText;
+    caret-color: CanvasText;
+  }
+}

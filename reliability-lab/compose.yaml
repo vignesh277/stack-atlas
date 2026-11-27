@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: catalog
+      POSTGRES_USER: catalog
+      POSTGRES_PASSWORD: catalog-lab
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, catalog, -d, catalog]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+  cache:
+    image: valkey/valkey:8-alpine
+    healthcheck:
+      test: [CMD, valkey-cli, ping]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://catalog:catalog-lab@db:5432/catalog
+      CACHE_URL: redis://cache:6379/0
+      LAB_PROFILE: ${LAB_PROFILE:-healthy}
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8080/health', timeout=2).close()"]
+      interval: 2s
+      timeout: 3s
+      retries: 20

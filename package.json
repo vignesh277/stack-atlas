@@ -1,0 +1,28 @@
+{
+  "name": "stack-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/portable.mjs",
+    "preview": "vite preview",
+    "check": "node scripts/check.mjs",
+    "test": "node --test --test-isolation=none tests/*.test.ts src/labModels.test.mjs",
+    "predev": "node scripts/prepare-editor.mjs",
+    "prebuild": "node scripts/prepare-editor.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@xyflow/react": "12.10.1",
+    "monaco-editor": "0.52.2"
+  },
+  "devDependencies": {
+    "vite": "8.3.5",
+    "typescript": "5.9.3",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "tailwindcss": "3.4.0"
+  }
+}

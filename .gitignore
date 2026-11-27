@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.pdf
+.aws/
+.codex/
+.agents/
+src/course/bookReferences.ts
+src/course/chapters.ts
+stack-atlas-mermaid.md

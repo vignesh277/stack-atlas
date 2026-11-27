@@ -1,0 +1,5 @@
+This directory includes CPython 3.14.4 for wasm32-wasi and its Python standard library,
+redistributed under the included PYTHON-LICENSE. The browser host is original course code.
+The upstream interpreter and library were obtained from the Python WASI distribution
+bundled with the locally installed Pylance extension. Source files are packaged in a
+read-only zip. No third-party Python packages are required for the course exercises.
