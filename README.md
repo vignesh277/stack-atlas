@@ -1,6 +1,6 @@
 # Stack Atlas
 
-An interactive, local system design course. 102 lessons across 14 modules follow a product catalog from a single host to distributed systems, interview cases, and production exercises.
+An interactive, local system design course. 112 lessons across 14 modules follow a product catalog from a single host to distributed systems, interview cases, and production exercises.
 
 ## Open the course
 
@@ -48,19 +48,19 @@ Traces use fixed illustrative durations. The playground models two seconds of ov
 | Module | Lessons | Topics |
 |---|---:|---|
 | Single server to distributed system | 10 | Scaling foundations, failure injection, architecture playground |
-| Networking and backend fundamentals | 12 | DNS, transport protocols, WebSockets, gRPC deadlines, event loops, rate limiting |
-| Database internals | 9 | B-trees, LSM, WAL recovery, MVCC, query plans, HNSW, IVF, hybrid retrieval |
-| Distributed systems | 8 | Quorums, Raft, CAP, PACELC, consistency models, logical clocks and fencing |
+| Networking and backend fundamentals | 14 | DNS, transport protocols, WebSockets, gRPC deadlines, event loops, rate limiting, API design, service discovery, gateways and CDNs |
+| Database internals | 10 | B-trees, LSM, WAL recovery, MVCC, query plans, HNSW, IVF, hybrid retrieval, Bloom filters and sketches |
+| Distributed systems | 10 | Quorums, Raft, CAP, PACELC, consistency models, logical clocks, fencing, 2PC/sagas/outbox and leaderless replication |
 | Software architecture | 11 | Modularity, architecture styles, risk, fitness functions and decision records |
 | Caching and freshness | 5 | Coalescing, version fences, write policies, L1/L2, negative caching and CDC |
-| Messaging and streaming | 5 | Redelivery, offsets, batch rollups, event-time windows and reprocessing |
+| Messaging and streaming | 6 | Redelivery, offsets, batch rollups, event-time windows, reprocessing, event sourcing and CQRS |
 | Reliability engineering | 9 | Error budgets, recovery, breakers, bulkheads, degradation, queueing, fan-out, regional failover, and release safety |
-| Advanced design cases | 16 | URL shortening, feeds, inference, and timed mocks for chat, notifications, autocomplete and file sync |
-| Data modeling and transaction correctness | 6 | Historical facts, atomic checkout, lost updates, snapshots, write skew and record evolution |
+| Advanced design cases | 18 | URL shortening, feeds, inference, proximity search, web crawling, and timed mocks for chat, notifications, autocomplete and file sync |
+| Data modeling and transaction correctness | 7 | Historical facts, atomic checkout, lost updates, snapshots, write skew, record evolution and choosing a data model |
 | Security engineering | 4 | Authorization, token validation, delegated access and workload identity |
 | Code and engineering practice | 3 | Refactoring, test design and review exercises |
 | Build and operate | 1 | Catalog API, controlled load, failure injection, ADR and recovery runbook |
-| Observability | 3 | RED/USE, histograms, OpenTelemetry tracing and burn-rate alerts |
+| Observability | 4 | RED/USE, histograms, OpenTelemetry tracing, burn-rate alerts and structured logging |
 
 Every lesson includes a numerical problem and a design prediction checked against a stated model. Written trade-off explanations use a self-review prompt.
 

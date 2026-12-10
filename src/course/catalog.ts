@@ -19,28 +19,46 @@ import { cachePractice } from "./cachePractice.ts";
 import { retrievalPractice } from "./retrievalPractice.ts";
 import { reliabilityPractice } from "./reliabilityPractice.ts";
 import { observability } from "./observability.ts";
+import {
+  apiContracts,
+  serviceEdge,
+  sketches,
+  dataModelChoice,
+  distributedTransactions,
+  leaderless,
+  eventSourcing,
+  structuredLogging,
+  proximityCase,
+  crawlerCase,
+} from "./coverage.ts";
 const messaging = [
   distributed.find((l) => l.slug === "message-redelivery")!,
   streams,
   ...processingPractice,
+  eventSourcing,
 ];
 const advancedModules = [
-  { title: "Networking and Backend Fundamentals", lessons: [...networking, ...runtimeProtocols] },
-  { title: "Database Internals", lessons: [...database, ...databaseDepth, ...retrievalPractice] },
+  { title: "Networking and Backend Fundamentals", lessons: [...networking, ...runtimeProtocols, apiContracts, serviceEdge] },
+  { title: "Database Internals", lessons: [...database, ...databaseDepth, ...retrievalPractice, sketches] },
   {
     title: "Distributed Systems",
-    lessons: [...distributed.filter((l) => l.slug !== "message-redelivery"), ...consistency],
+    lessons: [
+      ...distributed.filter((l) => l.slug !== "message-redelivery"),
+      ...consistency,
+      distributedTransactions,
+      leaderless,
+    ],
   },
   { title: "Software Architecture", lessons: [...architecture, ...designPractice] },
   { title: "Caching and Freshness", lessons: [...caching, ...cachePractice] },
   { title: "Messaging and Streaming", lessons: messaging },
   { title: "Reliability Engineering", lessons: [...reliability, ...resilience, ...reliabilityPractice] },
-  { title: "Advanced Design Case Studies", lessons: [...cases, ...enrichedCases, fileStorage] },
-  { title: "Data Modeling and Transaction Correctness", lessons: orderData },
+  { title: "Advanced Design Case Studies", lessons: [...cases, ...enrichedCases, fileStorage, proximityCase, crawlerCase] },
+  { title: "Data Modeling and Transaction Correctness", lessons: [...orderData, dataModelChoice] },
   { title: "Security Engineering", lessons: securityEngineering },
   { title: "Code and Engineering Practice", lessons: codePractice },
   { title: "Build and Operate", lessons: [reliabilityProject] },
-  { title: "Observability", lessons: observability },
+  { title: "Observability", lessons: [...observability, structuredLogging] },
 ];
 export const modules = [
   { title: "From a Single Server to a Distributed System", lessons: foundation },

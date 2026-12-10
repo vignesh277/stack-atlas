@@ -12,7 +12,7 @@ import {
 import { foundationAssessments } from "../src/course/foundation-assessments.ts";
 test("module registry, traces and quantitative problems have distinct routes and attainable targets", () => {
   assert.equal(modules.length, 14);
-  assert.equal(lessons.length, 102);
+  assert.equal(lessons.length, 112);
   assert.equal(new Set(lessons.map((l) => l.slug)).size, lessons.length);
   for (const u of advanced) {
     const m = u.mechanism;

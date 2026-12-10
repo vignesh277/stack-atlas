@@ -91,7 +91,7 @@ export default function Home({ done, lastSlug, onGo }: HomeProps) {
           running live code.
         </h1>
         <p className="lead">
-          102 interactive lessons across 14 modules—taking you from a single
+          112 interactive lessons across 14 modules—taking you from a single
           host to Raft consensus, storage internals, production reliability,
           and timed system design interviews, running 100% locally in your
           browser.
