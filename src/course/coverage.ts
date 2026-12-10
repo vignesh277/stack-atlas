@@ -13,11 +13,11 @@ export const apiContracts = worked({
     "A mobile app lists catalog products and a partner integration pages through two million of them while prices keep changing. Design a contract both clients can rely on for years.",
   why: "An API outlives the code behind it. A page that skips or repeats products, a retry that creates a second order, or a renamed field that crashes an old app is a contract bug, not a server bug.",
   inside:
-    "Name resources and let methods carry meaning: GET is safe, PUT and DELETE are idempotent, and POST is not unless the client sends an Idempotency-Key that the server stores with the result. OFFSET pagination makes the database read and discard every earlier row, and inserts shift later pages so a reader sees duplicates or gaps. Keyset (cursor) pagination returns an opaque cursor that encodes the last sort key and ID; the next query asks for rows strictly after it, using an index on (sort key, id). Additive changes such as a new optional field are compatible when clients ignore unknown fields. Removing or renaming a field needs a new version or a deprecation window.",
+    "Name resources and let methods carry meaning: GET is safe, PUT and DELETE are idempotent, and POST is not unless the client sends an Idempotency-Key that the server stores with the result. OFFSET pagination makes the database read and discard every earlier row, and inserts shift later pages so a reader sees duplicates or gaps. Keyset (cursor) pagination returns an opaque cursor that encodes the last sort key and ID; the next query asks for rows strictly after it, using an index on (sort key, id). For a partner sync, sort by (updated_at, id) ascending: a product whose price changes mid-sync moves behind the cursor and is delivered again later, which is what a sync wants. Additive changes such as a new optional field are compatible when clients ignore unknown fields. Removing or renaming a field needs a new version or a deprecation window.",
   operate:
     "Publish an OpenAPI or protobuf schema and check compatibility in CI. Return one error shape with a stable machine-readable code. Track requests by client version so you know when a deprecated version can be switched off. Cap page size on the server.",
   failure:
-    "A partner reads page 40 with OFFSET while a new product is inserted at the front. Every row moves down one place, so the last product of page 40 appears again as the first product of page 41. A deep OFFSET query also slows down as page numbers grow.",
+    "The app lists products newest first. A shopper reads page 40 with OFFSET while a new product is published. It lands at position one, every row moves down a place, and the last product of page 40 appears again as the first product of page 41. A deleted product does the opposite and one row is silently skipped. A deep OFFSET query also slows down as page numbers grow.",
   trade:
     "Offset pages allow jumping to page N and showing a total. Cursors give stable, index-friendly pages but only move forward or back. Versioning in the URL is explicit and cache-friendly; header-based versioning keeps URLs stable but is easier to forget.",
   terms: ["Idempotency key", "Keyset pagination", "Backward compatibility"],
@@ -34,7 +34,7 @@ export const apiContracts = worked({
   ],
   variation: "Offset pagination under concurrent inserts",
   alternate: [
-    [0, 1, "GET ?page=41", "Ask for rows 2001–2050 by position."],
+    [0, 1, "GET ?sort=newest&page=41", "Ask for rows 2001–2050 by position."],
     [1, 2, "OFFSET 2000", "Read and discard 2000 rows after a new row has shifted every position."],
     [1, 0, "Duplicate row", "The last row of page 40 is returned again."],
   ],
@@ -399,11 +399,11 @@ export const leaderless = worked({
     "Explain how Merkle trees limit repair traffic",
     "Recognise when a deleted item can come back",
   ],
-  actors: ["Coordinator", "Replica A", "Replica B", "Replica C (down)", "Substitute D"],
+  actors: ["Coordinator", "Replica A", "Replica B", "Replica C", "Substitute D"],
   normal: [
     [0, 1, "Write cart v5", "A acknowledges."],
     [0, 2, "Write cart v5", "B acknowledges; W=2 is met."],
-    [0, 4, "Hinted write", "D stores v5 with a hint for C."],
+    [0, 4, "Hinted write", "C is down, so D stores v5 with a hint for C."],
     [4, 3, "Handoff", "When C returns, D delivers v5 and drops the hint."],
   ],
   variation: "Tombstone purged before repair",
@@ -608,10 +608,10 @@ export const proximityCase = worked({
   slug: "case-proximity",
   title: "Case study · Nearby stores with stock",
   overview:
-    "Shoppers want 'pick up today' stores within 5 km that have the item in stock. There are 40,000 stores and 300 million SKU-store stock records. Design the proximity search.",
+    "Shoppers want 'pick up today' stores within 3 km that have the item in stock. There are 40,000 stores and 300 million SKU-store stock records. Design the proximity search.",
   why: "Scanning every store and computing distances does not scale. Geographic indexes turn 'near me' into a lookup over a handful of cells.",
   inside:
-    "A geohash interleaves longitude and latitude bits into a base-32 string; a shared prefix means the same cell, and longer strings mean smaller cells. To search a radius, choose a precision whose cell is at least the radius, look up the shopper's cell plus its 8 neighbours, then filter candidates by exact (haversine) distance and rank. Quadtrees split dense areas into smaller cells adaptively; S2 and H3 use hierarchical cells with more uniform shapes, and PostGIS offers GiST indexes. Store locations change rarely, so the geo index can be cached in memory; stock changes often, so check availability for the few candidates against the inventory service or cache.",
+    "A geohash interleaves longitude and latitude bits into a base-32 string; a shared prefix means the same cell, and longer strings mean smaller cells. To search a radius, choose the longest precision whose cell is still at least as wide and tall as the radius, look up the shopper's cell plus its 8 neighbours, then filter candidates by exact (haversine) distance and rank. The 3×3 block then extends at least one cell width beyond the shopper in every direction. Cell width in kilometres shrinks with the cosine of latitude, so check the size at your northernmost market. Quadtrees split dense areas into smaller cells adaptively; S2 and H3 use hierarchical cells with more uniform shapes, and PostGIS offers GiST indexes. Store locations change rarely, so the geo index can be cached in memory; stock changes often, so check availability for the few candidates against the inventory service or cache.",
   operate:
     "Precompute store cells at several precisions. Cache per-cell store lists. Measure candidates per query and p99 latency in dense cities separately from rural areas.",
   failure:
@@ -626,10 +626,10 @@ export const proximityCase = worked({
   ],
   actors: ["Shopper app", "Search API", "Geo index", "Inventory cache"],
   normal: [
-    [0, 1, "Near (lat,lng), 5 km", "Request pickup stores for SKU 42."],
-    [1, 2, "Cell + 8 neighbours", "Fetch stores in nine precision-5 cells."],
+    [0, 1, "Near (lat,lng), 3 km", "Request pickup stores for SKU 42."],
+    [1, 2, "Cell + 8 neighbours", "Fetch stores in nine precision-5 cells, each about 4.9 km wide."],
     [1, 3, "Stock for candidates", "Batch-check 60 store-SKU pairs."],
-    [1, 0, "Ranked stores", "Return stores within 5 km that have stock, nearest first."],
+    [1, 0, "Ranked stores", "Return stores within 3 km that have stock, nearest first."],
   ],
   variation: "Own cell only",
   alternate: [
@@ -646,11 +646,11 @@ export const proximityCase = worked({
     "Cell width at the equator",
     "km",
     (p) => 40075 / 2 ** Math.ceil((5 * p) / 2),
-    "Each character adds 5 bits, alternating longitude and latitude; longitude gets ceil(5p/2) bits.",
-    5,
-    "at most",
-    5,
-    "Pick the precision for a 5 km radius and explain why you still query 9 cells.",
+    "Each character adds 5 bits, alternating longitude and latitude; longitude gets ceil(5p/2) bits. The 9-cell block covers the radius only if a cell is at least as wide as the radius.",
+    6,
+    "at least",
+    3,
+    "Find the longest geohash that still covers a 3 km radius, then repeat for Oslo at 60° N where cells are half as wide.",
   ),
   quiz: [
     "Why look up the 8 neighbouring cells?",
@@ -742,11 +742,12 @@ export const crawlerCase = worked({
     "Normalise a crawled URL",
     "Lowercase the scheme and host, drop the fragment and any default port (80 for http, 443 for https), and use '/' for an empty path. Keep the query.",
     "normalize(url)",
-    "from urllib.parse import urlsplit, urlunsplit\np = urlsplit(url)\nscheme = p.scheme.lower()\nhost = p.hostname or ''\nport = p.port\nif port and not (scheme == 'http' and port == 80) and not (scheme == 'https' and port == 443):\n    host += ':' + str(port)\nreturn urlunsplit((scheme, host, p.path or '/', p.query, ''))",
+    "from urllib.parse import urlsplit, urlunsplit\np = urlsplit(url)\nscheme = p.scheme.lower()\nhost = p.hostname or ''\nif ':' in host:\n    host = '[' + host + ']'\nport = p.port\nif port and not (scheme == 'http' and port == 80) and not (scheme == 'https' and port == 443):\n    host += ':' + str(port)\nreturn urlunsplit((scheme, host, p.path or '/', p.query, ''))",
     [
       ["normalize('HTTP://Example.com:80/a#x')", "'http://example.com/a'"],
       ["normalize('https://shop.io')", "'https://shop.io/'"],
       ["normalize('https://Shop.io:8443/p?q=1')", "'https://shop.io:8443/p?q=1'"],
+      ["normalize('http://[2001:DB8::1]:80/x')", "'http://[2001:db8::1]/x'"],
     ],
     "urlsplit separates the parts; hostname is already lowercase.",
   ),
