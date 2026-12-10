@@ -28,7 +28,7 @@ const tracks = [
     id: "interviews",
     tag: "Interview prep",
     title: "System Design Interview Sprint",
-    desc: "16 real-world architectures (URL shortener, chat, payments, RAG, LLM inference), 4 timed 45-minute mocks, and code review drills.",
+    desc: "18 real-world architectures (URL shortener, chat, payments, RAG, LLM inference, proximity search, web crawler), 4 timed 45-minute mocks, and code review drills.",
     moduleIndices: [8, 11],
   },
 ];
